@@ -1,0 +1,358 @@
+{\rtf1\ansi\ansicpg936\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>ACMI \uc0\u22696 \u23572 \u26412 \u33402 \u26415 \u39302 </title>\
+    <style>\
+        :root \{\
+            --acmi-black: #111111;\
+            --acmi-white: #ffffff;\
+            --acmi-neon: #00ff66; /* \uc0\u27169 \u25311 ACMI\u21069 \u21355 \u30340 \u25968 \u23383 \u33402 \u26415 \u35270 \u35273 \u35270 \u35273  */\
+            --acmi-gray: #f5f5f5;\
+            --acmi-dark-gray: #333333;\
+        \}\
+\
+        * \{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; \}\
+        body \{ background-color: #e0e0e0; display: flex; justify-content: center; align-items: center; min-height: 100vh; \}\
+        \
+        /* \uc0\u27169 \u25311 \u25163 \u26426 \u22806 \u22771  */\
+        .phone-container \{\
+            width: 375px;\
+            height: 812px;\
+            background: var(--acmi-black);\
+            border-radius: 40px;\
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);\
+            border: 12px solid #222;\
+            overflow: hidden;\
+            position: relative;\
+            display: flex;\
+            flex-direction: column;\
+        \}\
+\
+        /* \uc0\u24494 \u20449 \u23567 \u31243 \u24207 \u33014 \u22218 \u25353 \u38062 \u27169 \u25311  */\
+        .wechat-header \{\
+            background: var(--acmi-black);\
+            color: white;\
+            padding: 40px 15px 10px 15px;\
+            display: flex;\
+            justify-content: space-between;\
+            align-items: center;\
+            font-size: 16px;\
+            font-weight: bold;\
+            border-bottom: 1px solid #222;\
+        \}\
+        .capsule \{\
+            background: rgba(255,255,255,0.1);\
+            border: 1px solid rgba(255,255,255,0.2);\
+            padding: 5px 10px;\
+            border-radius: 20px;\
+            font-size: 12px;\
+        \}\
+\
+        /* \uc0\u20869 \u23481 \u21306  */\
+        .content-scroll \{\
+            flex: 1;\
+            overflow-y: auto;\
+            background: var(--acmi-white);\
+            padding-bottom: 60px;\
+        \}\
+        .content-scroll::-webkit-scrollbar \{ display: none; \}\
+\
+        /* \uc0\u24213 \u37096 \u23548 \u33322 \u26639  */\
+        .tab-bar \{\
+            position: absolute;\
+            bottom: 0;\
+            width: 100%;\
+            height: 60px;\
+            background: var(--acmi-black);\
+            border-top: 1px solid #222;\
+            display: flex;\
+            justify-content: space-around;\
+            align-items: center;\
+        \}\
+        .tab-item \{\
+            color: #888;\
+            font-size: 11px;\
+            text-align: center;\
+            cursor: pointer;\
+            flex: 1;\
+            padding: 5px 0;\
+        \}\
+        .tab-item.active \{ color: var(--acmi-neon); \}\
+        .tab-icon \{ font-size: 18px; margin-bottom: 2px; \}\
+\
+        /* \uc0\u32452 \u20214 \u26679 \u24335  */\
+        .page \{ display: none; \}\
+        .page.active \{ display: block; \}\
+\
+        /* \uc0\u39318 \u39029 \u26679 \u24335  */\
+        .hero-banner \{\
+            background: linear-gradient(45deg, #000, #222);\
+            color: white;\
+            padding: 30px 20px;\
+            text-align: left;\
+            position: relative;\
+        \}\
+        .hero-banner h1 \{ font-size: 28px; letter-spacing: -1px; margin-bottom: 5px; \}\
+        .hero-banner p \{ color: #aaa; font-size: 12px; \}\
+        \
+        .section-title \{ padding: 20px 15px 10px 15px; font-size: 18px; font-weight: bold; color: var(--acmi-black); \}\
+        \
+        .card \{\
+            background: white;\
+            margin: 0 15px 15px 15px;\
+            border-radius: 12px;\
+            overflow: hidden;\
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);\
+            cursor: pointer;\
+            transition: transform 0.2s;\
+        \}\
+        .card:active \{ transform: scale(0.98); \}\
+        .card-img \{ height: 140px; background-size: cover; background-position: center; position: relative;\}\
+        .tag \{ position: absolute; top: 10px; left: 10px; background: var(--acmi-black); color: var(--acmi-neon); font-size: 10px; padding: 4px 8px; font-weight: bold; border-radius: 4px;\}\
+        .card-info \{ padding: 15px; \}\
+        .card-title \{ font-size: 16px; font-weight: bold; margin-bottom: 5px; \}\
+        .card-date \{ font-size: 12px; color: #666; \}\
+\
+        .btn-primary \{\
+            background: var(--acmi-black);\
+            color: var(--acmi-neon);\
+            border: none;\
+            padding: 12px 20px;\
+            border-radius: 25px;\
+            font-size: 14px;\
+            font-weight: bold;\
+            width: calc(100% - 30px);\
+            margin: 15px;\
+            cursor: pointer;\
+            text-align: center;\
+        \}\
+\
+        /* \uc0\u35814 \u24773 \u39029 \u26679 \u24335  */\
+        .detail-header \{ height: 200px; background-size: cover; background-position: center; position: relative; \}\
+        .detail-body \{ padding: 20px; \}\
+        .bilingual-title \{ font-size: 22px; font-weight: bold; margin-bottom: 15px; \}\
+        .meta-box \{ background: var(--acmi-gray); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; line-height: 1.8;\}\
+        .meta-item \{ display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 5px 0;\}\
+        .description \{ font-size: 14px; color: #333; line-height: 1.6; margin-bottom: 15px;\}\
+\
+        /* \uc0\u28216 \u35272 \u35745 \u21010 \u26679 \u24335  */\
+        .info-card \{ background: var(--acmi-gray); margin: 15px; padding: 15px; border-radius: 10px; \}\
+        .info-card h4 \{ margin-bottom: 8px; font-size: 15px; \}\
+        .info-card p \{ font-size: 13px; color: #555; line-height: 1.5; \}\
+\
+        /* Lens \uc0\u20114 \u21160 \u27169 \u25311 \u26679 \u24335  */\
+        .lens-container \{ padding: 20px; text-align: center; \}\
+        .lens-visual \{ width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, var(--acmi-neon), #000); margin: 20px auto; box-shadow: 0 0 20px var(--acmi-neon); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;\}\
+        .counter-box \{ font-size: 24px; font-weight: bold; margin: 20px 0; color: var(--acmi-black); \}\
+        \
+        /* \uc0\u34920 \u21333 \u26679 \u24335  */\
+        .form-group \{ margin: 15px; \}\
+        .form-group label \{ display: block; font-size: 13px; margin-bottom: 5px; font-weight: bold;\}\
+        .form-group input \{ width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; \}\
+        .checkbox-group \{ display: flex; gap: 10px; margin-top: 5px; font-size: 13px;\}\
+    </style>\
+</head>\
+<body>\
+\
+<div class="phone-container">\
+    <div class="wechat-header">\
+        <span id="nav-title">ACMI \uc0\u33402 \u26415 \u39302 </span>\
+        <div class="capsule">\'95\'95\'95 \uc0\u8857 </div>\
+    </div>\
+\
+    <div class="content-scroll">\
+        \
+        <div id="page-home" class="page active">\
+            <div class="hero-banner">\
+                <h1>ACMI</h1>\
+                <p>\uc0\u28595 \u22823 \u21033 \u20122 \u22269 \u23478 \u38134 \u24149 \u25991 \u21270 \u21338 \u29289 \u39302 </p>\
+            </div>\
+            <div class="section-title">\uc0\u32858 \u28966 \u23637 \u35272  / Highlights</div>\
+            \
+            <div class="card" onclick="navigateTo('detail')">\
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=500&q=80')">\
+                    <span class="tag">\uc0\u21363 \u23558 \u24320 \u24149  / Upcoming</span>\
+                </div>\
+                <div class="card-info">\
+                    <div class="card-title">\uc0\u20911 \u26790 \u27874 \u22238 \u39038 \u23637  (Feng Mengbo)</div>\
+                    <div class="card-date">2026\uc0\u24180 8\u26376 19\u26085  \'96 2027\u24180 1\u26376 31\u26085 </div>\
+                </div>\
+            </div>\
+\
+            <div class="card">\
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80')">\
+                    <span class="tag">2027 \uc0\u26399 \u24453 </span>\
+                </div>\
+                <div class="card-info">\
+                    <div class="card-title">\uc0\u24067 \u40065 \u20234 \u24149 \u21518 \u23637  (Bluey Behind-the-Scenes)</div>\
+                    <div class="card-date">2027\uc0\u24180 \u37325 \u30917 \u24320 \u24149 </div>\
+                </div>\
+            </div>\
+\
+            <button class="btn-primary" onclick="navigateTo('planner')">\uc0\u55357 \u56517  \u35268 \u21010 \u24744 \u30340 \u34892 \u31243  / Plan Your Visit</button>\
+        </div>\
+\
+        <div id="page-detail" class="page">\
+            <div class="detail-header" style="background-image: url('https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=500&q=80')"></div>\
+            <div class="detail-body">\
+                <div class="bilingual-title">\uc0\u20911 \u26790 \u27874 \u22238 \u39038 \u23637 <br><span style="font-size:16px; color:#666; font-weight:normal;">Feng Mengbo Retrospective</span></div>\
+                \
+                <div class="meta-box">\
+                    <div class="meta-item"><span>\uc0\u55357 \u56517  \u26085 \u26399  / Dates:</span> <span>19 Aug 2026 \'96 31 Jan 2027</span></div>\
+                    <div class="meta-item"><span>\uc0\u55357 \u56525  \u22320 \u28857  / Location:</span> <span>ACMI Gallery 1</span></div>\
+                    <div class="meta-item"><span>\uc0\u55356 \u57259  \u38376 \u31080  / Tickets:</span> <span>\u20813 \u36153 \u20837 \u22330  (\u37096 \u20998 \u29305 \u23637 \u38656 \u39044 \u32422 )</span></div>\
+                </div>\
+\
+                <div class="description">\
+                    <strong>\uc0\u20013 \u25991 \u65306 </strong> \u26412 \u27425 \u23637 \u35272 \u23558 \u24102 \u26469 \u20013 \u22269 \u26032 \u23186 \u20307 \u33402 \u26415 \u23478 \u20911 \u26790 \u27874 \u30340 \u24187 \u24819 \u24335 \u20114 \u21160 \u30005 \u23376 \u28216 \u25103 \u20316 \u21697 \u12290 \u20182 \u23558 \u29616 \u20195 \u20013 \u22269 \u21382 \u21490 \u34701 \u20837 \u21040 \u29420 \u26641 \u19968 \u24092 \u30340 \u25968 \u23383 \u33402 \u26415 \u19982 \u28216 \u25103 \u21465 \u20107 \u20043 \u20013 \u65292 \u20026 \u35266 \u20247 \u21576 \u29616 \u19968 \u22330 \u39072 \u35206 \u38134 \u24149 \u25991 \u21270 \u30340 \u27785 \u28024 \u24335 \u35270 \u21548 \u30427 \u23476 \u12290 \
+                </div>\
+                <div class="description" style="color:#666; font-style: italic;">\
+                    <strong>English:</strong> A fantastical interactive videogame reimagining of modern Chinese history by pioneer artist Feng Mengbo, exploring the boundaries of screen culture and digital art.\
+                </div>\
+\
+                <button class="btn-primary" onclick="window.open('https://www.acmi.net.au', '_blank')">\uc0\u55357 \u56599  \u38142 \u25509 \u33267 \u23448 \u26041 \u36141 \u31080  / Book via ACMI Website</button>\
+            </div>\
+        </div>\
+\
+        <div id="page-planner" class="page">\
+            <div class="section-title">\uc0\u28216 \u35272 \u21521 \u23548  / Visit Planner</div>\
+            \
+            <div class="info-card">\
+                <h4>\uc0\u9200  \u24320 \u25918 \u26102 \u38388  / Opening Hours</h4>\
+                <p>\uc0\u21608 \u19968 \u33267 \u21608 \u26085 \u65306 10:00 AM \'96 5:00 PM<br>NAIDOC Week (7\u26376 5-12\u26085 ) \u26399 \u38388 \u26377 \u22812 \u38388 \u29305 \u21035 \u27963 \u21160 \u12290 </p>\
+            </div>\
+\
+            <div class="info-card">\
+                <h4>\uc0\u55357 \u56525  \u22320 \u28857 \u19982 \u20132 \u36890  / Address & Transport</h4>\
+                <p><strong>\uc0\u22320 \u22336 \u65306 </strong> Federation Square, Flinders St, Melbourne VIC 3000</p>\
+                <p style="margin-top:5px;"><strong>\uc0\u28779 \u36710 \u31449 \u65306 </strong> Flinders Street Station \u30452 \u36798 </p>\
+                <p><strong>\uc0\u30005 \u36710 \u65306 </strong> \u36335 \u32447  35, 70, 75 \u25110 \u32773 \u26159  Swanston St \u21508 \u36335 \u30005 \u36710 </p>\
+            </div>\
+\
+            <button class="btn-primary" onclick="navigateTo('membership')">\uc0\u9993 \u65039  \u35746 \u38405 \u26368 \u26032 \u23637 \u35272 \u36164 \u35759 </button>\
+        </div>\
+\
+        <div id="page-lens" class="page">\
+            <div class="section-title">\uc0\u24744 \u30340 \u33402 \u26415 \u38236 \u22836  / ACMI Lens</div>\
+            <div class="lens-container">\
+                <p style="font-size:14px; color:#555;">ACMI \uc0\u23454 \u20307  Lens \u33021 \u22815 \u35753 \u24744 \u22312 \u23637 \u39302 \u20869 \'93\u24102 \u36208 \'94\u24744 \u21916 \u29233 \u30340 \u33402 \u26415 \u21697 \u12290 \u22312 \u36825 \u37324 \u27169 \u25311 \u25195 \u25551 \u24744 \u30340 \u29289 \u29702  Lens \u20108 \u32500 \u30721 \u65292 \u21363 \u21487 \u21516 \u27493 \u21040 \u24494 \u20449 \u23567 \u31243 \u24207 \u65281 </p>\
+                \
+                <div class="lens-visual" id="lens-device">Lens</div>\
+                \
+                <button class="btn-primary" onclick="simulateScan()">\uc0\u55357 \u56567  \u27169 \u25311 \u25195 \u25551  Lens \u20108 \u32500 \u30721 </button>\
+                \
+                <div class="counter-box">\
+                    \uc0\u24050 \u25910 \u38598 \u30340 \u33402 \u26415 \u21697 : <span id="art-count" style="color:var(--acmi-neon); background:#000; padding:2px 10px; border-radius:5px;">0</span> \u20214 \
+                </div>\
+                <p style="font-size:12px; color:#999;">\uc0\u65288 \u28857 \u20987 \u19978 \u26041 \u25353 \u38062 \u27169 \u25311 \u32447 \u19979 \u35266 \u23637 \u35302 \u21457 \u21516 \u27493 \u65289 </p>\
+            </div>\
+        </div>\
+\
+        <div id="page-membership" class="page">\
+            <div class="section-title">\uc0\u33719 \u21462 \u26368 \u26032 \u21160 \u24577  / Newsletter</div>\
+            \
+            <div class="form-group">\
+                <label>\uc0\u22995 \u21517  / Name</label>\
+                <input type="text" id="form-name" placeholder="\uc0\u35831 \u36755 \u20837 \u24744 \u30340 \u22995 \u21517 ">\
+            </div>\
+            \
+            <div class="form-group">\
+                <label>\uc0\u30005 \u23376 \u37038 \u31665  / Email</label>\
+                <input type="email" id="form-email" placeholder="example@email.com">\
+            </div>\
+\
+            <div class="form-group">\
+                <label>\uc0\u24863 \u20852 \u36259 \u30340 \u39046 \u22495  / Interests</label>\
+                <div class="checkbox-group"><input type="checkbox" checked> \uc0\u30005 \u23376 \u28216 \u25103  / Videogames</div>\
+                <div class="checkbox-group"><input type="checkbox" checked> \uc0\u25968 \u23383 \u33402 \u26415  / Digital Art</div>\
+                <div class="checkbox-group"><input type="checkbox"> \uc0\u30005 \u24433 \u19982 \u22810 \u23186 \u20307  / Film & TV</div>\
+            </div>\
+\
+            <button class="btn-primary" onclick="submitForm()">\uc0\u25552  \u20132  \u35746  \u38405  / Submit</button>\
+        </div>\
+\
+    </div>\
+\
+    <div class="tab-bar">\
+        <div class="tab-item active" onclick="switchTab('home', this)">\
+            <div class="tab-icon">\uc0\u55356 \u57307 \u65039 </div>\
+            <span>\uc0\u39318 \u39029 </span>\
+        </div>\
+        <div class="tab-item" onclick="switchTab('planner', this)">\
+            <div class="tab-icon">\uc0\u55357 \u56517 </div>\
+            <span>\uc0\u28216 \u35272 </span>\
+        </div>\
+        <div class="tab-item" onclick="switchTab('lens', this)">\
+            <div class="tab-icon">\uc0\u55357 \u57314 </div>\
+            <span>Lens</span>\
+        </div>\
+        <div class="tab-item" onclick="switchTab('membership', this)">\
+            <div class="tab-icon">\uc0\u55357 \u56420 </div>\
+            <span>\uc0\u25105 \u30340 </span>\
+        </div>\
+    </div>\
+</div>\
+\
+<script>\
+    // \uc0\u39029 \u38754 \u36335 \u30001 \u19982 \u26631 \u31614 \u20999 \u25442 \
+    function switchTab(pageId, element) \{\
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));\
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));\
+        \
+        document.getElementById('page-' + pageId).classList.add('active');\
+        element.classList.add('active');\
+        \
+        // \uc0\u21160 \u24577 \u20462 \u25913 \u23567 \u31243 \u24207 \u39030 \u37096 \u26631 \u39064 \
+        const titles = \{ home: 'ACMI \uc0\u33402 \u26415 \u39302 ', planner: '\u28216 \u35272 \u35268 \u21010 ', lens: '\u25105 \u30340  ACMI Lens', membership: '\u23562 \u20139 \u26381 \u21153 ' \};\
+        document.getElementById('nav-title').innerText = titles[pageId];\
+    \}\
+\
+    function navigateTo(pageId) \{\
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));\
+        document.getElementById('page-' + pageId).classList.add('active');\
+        \
+        // \uc0\u32852 \u21160 \u26356 \u26032 \u24213 \u37096 \u39640 \u20142 \
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));\
+        if(pageId === 'detail') return; // \uc0\u35814 \u24773 \u39029 \u26080 \u24213 \u37096 \u39640 \u20142 \
+        const tabMap = \{ home: 0, planner: 1, lens: 2, membership: 3 \};\
+        document.querySelectorAll('.tab-item')[tabMap[pageId]].classList.add('active');\
+    \}\
+\
+    // Lens \uc0\u20114 \u21160 \u27169 \u25311 \
+    let count = 0;\
+    function simulateScan() \{\
+        count++;\
+        document.getElementById('art-count').innerText = count;\
+        const lens = document.getElementById('lens-device');\
+        lens.style.transform = 'scale(1.1)';\
+        lens.style.background = 'radial-gradient(circle, #fff, var(--acmi-neon))';\
+        setTimeout(() => \{\
+            lens.style.transform = 'scale(1)';\
+            lens.style.background = 'radial-gradient(circle, var(--acmi-neon), #000)';\
+        \}, 300);\
+        alert('\uc0\u10024  \u25104 \u21151 \u25195 \u25551 \u32447 \u19979 \u23637 \u21697 \u65281 \u24050 \u21516 \u27493 \u21040 \u24744 \u30340 \u24494 \u20449 \u20010 \u20154 \u25968 \u23383 \u25910 \u34255 \u22841 \u20013 \u12290 ');\
+    \}\
+\
+    // \uc0\u34920 \u21333 \u25552 \u20132 \u27169 \u25311 \
+    function submitForm() \{\
+        const name = document.getElementById('form-name').value;\
+        const email = document.getElementById('form-email').value;\
+        if(!name || !email) \{\
+            alert('\uc0\u35831 \u22635 \u20889 \u23436 \u25972 \u30340 \u22995 \u21517 \u21644 \u37038 \u31665 \u65281 ');\
+            return;\
+        \}\
+        alert(`\uc0\u24863 \u35874 \u35746 \u38405 \u65292 $\{name\}\u65281 ACMI \u30340 \u26368 \u26032 \u29305 \u23637 \u36164 \u35759 \u23558 \u21457 \u36865 \u33267  $\{email\}\u12290 `);\
+    \}\
+</script>\
+\
+</body>\
+</html>}
